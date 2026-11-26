@@ -1,0 +1,9 @@
+[application]
+app-node01
+app-node02
+app-node03
+
+[application:vars]
+ansible_port=22
+ansible_user=cloudadmin
+ansible_password=Training@123

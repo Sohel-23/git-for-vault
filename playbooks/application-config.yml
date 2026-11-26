@@ -1,0 +1,20 @@
+---
+- name: Configure application environment
+  hosts: application
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - ../secrets/credentials.yml
+
+  tasks:
+
+    - name: Display non-sensitive configuration
+      ansible.builtin.debug:
+        msg:
+          - "Service account: {{ service_account }}"
+          - "Database: {{ database_name }}"
+
+    - name: Confirm protected credential is available
+      ansible.builtin.debug:
+        msg: "Protected application credential loaded successfully"

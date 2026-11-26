@@ -1,0 +1,18 @@
+---
+- name: Demonstrate Ansible Vault
+  hosts: application
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - ../secrets/application-secrets.yml
+
+  tasks:
+
+    - name: Display application configuration
+      ansible.builtin.debug:
+        msg:
+          - "Application user: {{ application_user }}"
+          - "Environment: {{ application_environment }}"
+          - "Service port: {{ application_port }}"
+          - "Application version: {{ application_version }}"
